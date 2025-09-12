@@ -15,19 +15,19 @@
         .lang-switcher button.active { background:#174075;}
         .tooltip-link { position: relative; color: #2466b3; border-bottom: 1px dashed #2466b3cc; cursor: pointer; transition: color .24s;}
         .tooltip-link:hover { color: #174075; }
-        .tooltip-text { display: none; position: absolute; left: 0; bottom: 115%; min-width: 280px; z-index: 10; background: #2466b3f4; color: #fff; padding: 13px 15px; border-radius: 11px; font-size: .94em; box-shadow: 0 2px 16px #20508941;}
+        .tooltip-text { display: none; position: absolute; left: 0; bottom: 115%; min-width: 250px; z-index: 10; background: #2466b3f4; color: #fff; padding: 13px 15px; border-radius: 11px; font-size: .95em; box-shadow: 0 2px 16px #20508941;}
         .tooltip-link:hover .tooltip-text { display: block;}
         h1,h2,h3 { color:#2466b3;}
-        .gallery { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; margin-bottom: 20px;}
-        .gallery-item { position: relative; width: 230px;}
-        .gallery-item img { width: 100%; height:140px; object-fit:cover; border-radius:11px; border:2px solid #2466b3; cursor:pointer; }
-        .gallery-item:hover img { filter: brightness(0.83);}
-        .gallery-item .tooltip-text { left: 0; right: 0; margin: auto; min-width: 220px; bottom: 117%; }
         table { width: 100%; border-collapse: collapse; margin: 16px 0;}
         th, td { border: 1px solid #2466b3; padding: 0.7em .5em; text-align: center;}
         th { background: #e0f0fa;}
-        ul { margin-top: 0.3em; margin-bottom: 1em; }
-        @media (max-width: 800px) { .gallery { flex-direction:column; align-items:center; } .container {padding:1rem;} .tooltip-text { min-width: 200px; } }
+        ul { margin-top: 0.3em; margin-bottom: 0.8em; }
+        .gallery { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; margin: 20px 0;}
+        .gallery-item { position: relative; width: 230px;}
+        .gallery-item img { width: 100%; height:140px; object-fit:cover; border-radius:11px; border:2px solid #2466b3; cursor:pointer; }
+        .gallery-item:hover img { filter: brightness(0.83);}
+        .gallery-item .tooltip-text {left: 0; right: 0; margin: auto; min-width: 220px; bottom: 117%;}
+        @media (max-width: 800px) { .container {padding:1rem;} .gallery { flex-direction:column; align-items:center;} }
         a { color:#2466b3; }
     </style>
 </head>
@@ -44,58 +44,394 @@
 <div class="container">
     <img src="1001654770.jpg" alt="Wellington Albino" class="profile-photo">
     <div id="main-content"></div>
-    <div id="locais-lista"></div>
-    <div id="galeria-secao">
-        <h3 id="galeria-title">Principais Pontos em Imagens</h3>
+    
+    <!-- Galeria de Imagens -->
+    <div>
+        <h3 id="galeria-title">Principais pontos em imagens</h3>
         <div class="gallery" id="gallery"></div>
     </div>
+    
+    <div id="locais-lista"></div>
     <div id="tabela-contato"></div>
 </div>
+
 <script>
-// Lista completa de locais com histórias multilíngues
+// Lista completa de locais históricos com todos os pontos mencionados
 const locais = [
   // CENTRO HISTÓRICO
   { grupo: "Centro Histórico 🏰", items: [
     { key:"patiodocolegio", label: {pt:"Pátio do Colégio",en:"Pátio do Colégio",es:"Pátio do Colégio",it:"Pátio do Colégio"}, history: {
-      pt:"Marco zero de São Paulo, fundado em 25 de janeiro de 1554 pelos jesuítas Manuel da Nóbrega e José de Anchieta para catequização indígena.",
-      en:"Ground zero of São Paulo, founded on January 25, 1554 by Jesuits Manuel da Nóbrega and José de Anchieta for indigenous evangelization.",
-      es:"Punto cero de São Paulo, fundado el 25 de enero de 1554 por los jesuitas Manuel da Nóbrega y José de Anchieta para la catequización indígena.",
-      it:"Punto zero di San Paolo, fondato il 25 gennaio 1554 dai gesuiti Manuel da Nóbrega e José de Anchieta per l'evangelizzazione indigena."
+      pt:"Marco zero de São Paulo, fundado pelos jesuítas em 25 de janeiro de 1554.",
+      en:"São Paulo's ground zero, founded by Jesuits on January 25, 1554.",
+      es:"Punto cero de São Paulo, fundado por los jesuitas el 25 de enero de 1554.",
+      it:"Punto zero di San Paolo, fondato dai gesuiti il 25 gennaio 1554."
     }},
     { key:"teatromunicipal", label:{pt:"Teatro Municipal",en:"Municipal Theatre",es:"Teatro Municipal",it:"Teatro Municipale"}, history:{
-      pt:"Inaugurado em 12 de setembro de 1911 com a ópera Hamlet, palco da Semana de Arte Moderna de 1922, símbolo cultural da elite cafeeira.",
-      en:"Opened on September 12, 1911 with the opera Hamlet, stage of the 1922 Modern Art Week, cultural symbol of the coffee elite.",
-      es:"Inaugurado el 12 de septiembre de 1911 con la ópera Hamlet, escenario de la Semana de Arte Moderna de 1922, símbolo cultural de la élite cafetera.",
-      it:"Inaugurato il 12 settembre 1911 con l'opera Hamlet, palcoscenico della Settimana d'Arte Moderna del 1922, simbolo culturale dell'élite del caffè."
+      pt:"Inaugurado em 1911, símbolo cultural e palco da Semana de Arte Moderna de 1922.",
+      en:"Opened in 1911, cultural symbol and stage for the 1922 Modern Art Week.",
+      es:"Inaugurado en 1911, símbolo cultural y escenario de la Semana de Arte Moderna de 1922.",
+      it:"Inaugurato nel 1911, simbolo culturale e palco della Settimana d'Arte Moderna del 1922."
     }},
     { key:"viadutodocha", label:{pt:"Viaduto do Chá",en:"Tea Viaduct",es:"Viaducto do Chá",it:"Viadotto do Chá"}, history:{
-      pt:"Primeiro viaduto da cidade, inaugurado em 1892, conecta o centro velho ao novo, marco do desenvolvimento urbano paulistano.",
-      en:"City's first viaduct, opened in 1892, connects old to new downtown, landmark of São Paulo's urban development.",
-      es:"Primer viaducto de la ciudad, inaugurado en 1892, conecta el centro viejo con el nuevo, hito del desarrollo urbano paulista.",
-      it:"Primo viadotto della città, inaugurato nel 1892, collega il centro vecchio al nuovo, simbolo dello sviluppo urbano paulista."
+      pt:"Primeiro viaduto da cidade (1892), conecta o centro velho ao novo.",
+      en:"City's first viaduct (1892), connecting old and new downtown.",
+      es:"Primer viaducto de la ciudad (1892), conecta el centro antiguo con el nuevo.",
+      it:"Primo viadotto della città (1892), collega il vecchio al nuovo centro."
     }},
     { key:"estacaodaluz", label:{pt:"Estação da Luz",en:"Luz Station",es:"Estación da Luz",it:"Stazione della Luz"}, history:{
-      pt:"Estação ferroviária de 1901, patrimônio da imigração europeia com arquitetura inglesa, hoje abriga museu e Pinacoteca.",
-      en:"1901 railway station, European immigration heritage with English architecture, now houses museum and Pinacoteca.",
-      es:"Estación ferroviaria de 1901, patrimonio de la inmigración europea con arquitectura inglesa, hoy alberga museo y Pinacoteca.",
-      it:"Stazione ferroviaria del 1901, patrimonio dell'immigrazione europea con architettura inglese, oggi ospita museo e Pinacoteca."
+      pt:"Estação ferroviária histórica de 1901, arquitetura inglesa, símbolo da imigração.",
+      en:"Historic train station from 1901, English architecture, symbol of immigration.",
+      es:"Estación histórica de 1901, arquitectura inglesa, símbolo de inmigración.",
+      it:"Stazione storica del 1901, architettura inglese, simbolo dell'immigrazione."
     }},
     { key:"edificiomatarazzo", label:{pt:"Edifício Matarazzo",en:"Matarazzo Building",es:"Edificio Matarazzo",it:"Edificio Matarazzo"}, history:{
-      pt:"Sede da Prefeitura de São Paulo, edifício art déco inaugurado em 1939, exemplo da arquitetura moderna paulistana.",
-      en:"São Paulo City Hall headquarters, art deco building inaugurated in 1939, example of modern São Paulo architecture.",
-      es:"Sede del Ayuntamiento de São Paulo, edificio art déco inaugurado en 1939, ejemplo de la arquitectura moderna paulista.",
-      it:"Sede del Municipio di San Paolo, edificio art déco inaugurato nel 1939, esempio dell'architettura moderna paulista."
+      pt:"Sede da Prefeitura de São Paulo, edifício art déco inaugurado em 1939.",
+      en:"São Paulo City Hall, art deco building inaugurated in 1939.",
+      es:"Sede del Ayuntamiento de São Paulo, edificio art déco de 1939.",
+      it:"Sede del Municipio di San Paolo, edificio art déco inaugurato nel 1939."
     }},
     { key:"catedraldase", label:{pt:"Catedral da Sé",en:"Sé Cathedral",es:"Catedral da Sé",it:"Cattedrale da Sé"}, history:{
-      pt:"Quarto maior templo neogótico do mundo, inaugurada em 1954 nos 400 anos de São Paulo, com capacidade para 8 mil pessoas.",
-      en:"Fourth largest neo-Gothic temple worldwide, inaugurated in 1954 for São Paulo's 400th anniversary, capacity for 8,000 people.",
-      es:"Cuarto mayor templo neogótico del mundo, inaugurada en 1954 en los 400 años de São Paulo, con capacidad para 8 mil personas.",
-      it:"Quarto più grande tempio neogotico al mondo, inaugurata nel 1954 per i 400 anni di San Paolo, capacità per 8.000 persone."
+      pt:"Principal igreja da cidade, estilo neogótico, concluída em 1954.",
+      en:"Main city church, neo-Gothic style, completed in 1954.",
+      es:"Iglesia principal de la ciudad, estilo neogótico, terminada en 1954.",
+      it:"Chiesa principale della città, stile neogotico, completata nel 1954."
     }},
+  ]},
+  
+  // AVENIDA PAULISTA E MUSEUS
+  { grupo: "Avenida Paulista e Museus 🏛️", items: [
     { key:"avenidapaulista", label:{pt:"Avenida Paulista",en:"Paulista Avenue",es:"Avenida Paulista",it:"Avenida Paulista"}, history:{
-      pt:"Principal avenida de São Paulo, centro financeiro e cultural, símbolo da modernidade e do progresso paulistano.",
-      en:"São Paulo's main avenue, financial and cultural center, symbol of modernity and São Paulo's progress.",
-      es:"Principal avenida de São Paulo, centro financiero y cultural, símbolo de la modernidad y del progreso paulista.",
-      it:"Principale viale di San Paolo, centro finanziario e culturale, simbolo della modernità e del progresso paulista."
+      pt:"Principal avenida de SP, polo financeiro e cultural desde 1891.",
+      en:"São Paulo's main avenue, financial and cultural hub since 1891.",
+      es:"Principal avenida de SP, polo financiero y cultural desde 1891.",
+      it:"Viale principale di SP, polo finanziario e culturale dal 1891."
     }},
-    { key:"masp", label:{pt:"Museus MASP",en:"MASP Museum",es:"Museos MASP",it:"Musei MASP"}, history:{
+    { key:"masp", label:{pt:"MASP - Museu de Arte de São Paulo",en:"MASP - São Paulo Art Museum",es:"MASP - Museo de Arte de São Paulo",it:"MASP - Museo d'Arte di San Paolo"}, history:{
+      pt:"Museu icônico inaugurado em 1968, famoso pelo vão livre e rica coleção mundial.",
+      en:"Iconic museum opened in 1968, famous for its free span and rich world collection.",
+      es:"Museo icónico de 1968, famoso por su vano libre y rica colección mundial.",
+      it:"Museo iconico del 1968, famoso per lo spazio sospeso e ricca collezione mondiale."
+    }},
+    { key:"museudofutebol", label:{pt:"Museu do Futebol",en:"Football Museum",es:"Museo del Fútbol",it:"Museo del Calcio"}, history:{
+      pt:"No Estádio Pacaembu, museu interativo sobre a história do futebol brasileiro.",
+      en:"At Pacaembu Stadium, interactive museum about Brazilian football history.",
+      es:"En el Estadio Pacaembu, museo interactivo sobre la historia del fútbol brasileño.",
+      it:"Allo Stadio Pacaembu, museo interattivo sulla storia del calcio brasiliano."
+    }},
+  ]},
+
+  // PARQUE IBIRAPUERA E SEUS MUSEUS
+  { grupo: "Parque Ibirapuera e Museus 🌳", items: [
+    { key:"parqueibirapuera", label:{pt:"Parque Ibirapuera",en:"Ibirapuera Park",es:"Parque Ibirapuera",it:"Parco Ibirapuera"}, history:{
+      pt:"Maior parque urbano de SP, criado em 1954 com projeto de Oscar Niemeyer.",
+      en:"São Paulo's largest urban park, created in 1954 with Oscar Niemeyer design.",
+      es:"Mayor parque urbano de SP, creado en 1954 con diseño de Oscar Niemeyer.",
+      it:"Il più grande parco urbano di SP, creato nel 1954 con progetto di Oscar Niemeyer."
+    }},
+    { key:"macusp", label:{pt:"MAC USP - Museu de Arte Contemporânea",en:"MAC USP - Contemporary Art Museum",es:"MAC USP - Museo de Arte Contemporáneo",it:"MAC USP - Museo d'Arte Contemporanea"}, history:{
+      pt:"Criado em 1963, com acervo de 10 mil obras de arte contemporânea brasileira e internacional.",
+      en:"Created in 1963, with collection of 10,000 Brazilian and international contemporary artworks.",
+      es:"Creado en 1963, con colección de 10 mil obras de arte contemporáneo brasileño e internacional.",
+      it:"Creato nel 1963, con collezione di 10.000 opere d'arte contemporanea brasiliana e internazionale."
+    }},
+    { key:"mam", label:{pt:"MAM - Museu de Arte Moderna",en:"MAM - Modern Art Museum",es:"MAM - Museo de Arte Moderna",it:"MAM - Museo d'Arte Moderna"}, history:{
+      pt:"Fundado em 1948, instituição pioneira em arte moderna no Brasil, localizado na marquise de Niemeyer.",
+      en:"Founded in 1948, pioneering modern art institution in Brazil, located in Niemeyer's marquee.",
+      es:"Fundado en 1948, institución pionera en arte moderno en Brasil, ubicado en la marquesina de Niemeyer.",
+      it:"Fondato nel 1948, istituzione pioniera dell'arte moderna in Brasile, situato nella marquise di Niemeyer."
+    }},
+    { key:"museuafrobrasil", label:{pt:"Museu Afro Brasil",en:"Afro Brazil Museum",es:"Museo Afro Brasil",it:"Museo Afro Brasile"}, history:{
+      pt:"Inaugurado em 2004, dedicado à cultura afro-brasileira com mais de 8 mil obras no Pavilhão Padre Manoel da Nóbrega.",
+      en:"Opened in 2004, dedicated to Afro-Brazilian culture with over 8,000 works in Padre Manoel da Nóbrega Pavilion.",
+      es:"Inaugurado en 2004, dedicado a la cultura afrobrasileña con más de 8 mil obras en el Pabellón Padre Manoel da Nóbrega.",
+      it:"Inaugurato nel 2004, dedicato alla cultura afro-brasiliana con oltre 8.000 opere nel Padiglione Padre Manoel da Nóbrega."
+    }},
+  ]},
+  
+  // BAIRROS E ARTE URBANA
+  { grupo:"Bairros e Arte Urbana 🎨", items:[
+    { key:"liberdade", label:{pt:"Liberdade",en:"Liberdade",es:"Liberdade",it:"Liberdade"}, history:{
+      pt:"Bairro oriental, maior concentração japonesa fora do Japão.",
+      en:"Oriental district, largest Japanese concentration outside Japan.",
+      es:"Barrio oriental, mayor concentración japonesa fuera de Japón.",
+      it:"Quartiere orientale, maggior concentrazione giapponese fuori dal Giappone."
+    }},
+    { key:"vilamadalena", label:{pt:"Vila Madalena",en:"Vila Madalena",es:"Vila Madalena",it:"Vila Madalena"}, history:{
+      pt:"Bairro boêmio conhecido pela vida noturna e arte de rua vibrantes.",
+      en:"Bohemian neighborhood known for vibrant nightlife and street art.",
+      es:"Barrio bohemio conocido por su vibrante vida nocturna y arte callejero.",
+      it:"Quartiere bohémien noto per la vivace vita notturna e street art."
+    }},
+    { key:"becodabatman", label:{pt:"Beco do Batman",en:"Batman Alley",es:"Callejón del Batman",it:"Vicolo del Batman"}, history:{
+      pt:"Famosa galeria a céu aberto de grafite, ponto de referência da arte urbana paulistana.",
+      en:"Famous open-air graffiti gallery, reference point for São Paulo urban art.",
+      es:"Famosa galería de grafitis al aire libre, punto de referencia del arte urbano paulistano.",
+      it:"Famosa galleria di graffiti a cielo aperto, punto di riferimento per l'arte urbana paulistana."
+    }},
+  ]},
+  
+  // PARQUES E MONUMENTOS
+  { grupo:"Parques e Monumentos 🗿", items:[
+    { key:"parquedaindependencia", label:{pt:"Parque da Independência",en:"Independence Park",es:"Parque de la Independencia",it:"Parco dell'Indipendenza"}, history:{
+      pt:"Local histórico onde foi proclamada a Independência do Brasil em 1822.",
+      en:"Historic site where Brazil's Independence was proclaimed in 1822.",
+      es:"Sitio histórico donde se proclamó la Independencia de Brasil en 1822.",
+      it:"Sito storico dove fu proclamata l'Indipendenza del Brasile nel 1822."
+    }},
+    { key:"monumentobandeiras", label:{pt:"Monumento às Bandeiras",en:"Bandeiras Monument",es:"Monumento a las Banderas",it:"Monumento alle Bandiere"}, history:{
+      pt:"Escultura monumental de Victor Brecheret homenageando os exploradores paulistas.",
+      en:"Monumental sculpture by Victor Brecheret honoring São Paulo's explorers.",
+      es:"Escultura monumental de Victor Brecheret homenajeando a los exploradores paulistas.",
+      it:"Scultura monumentale di Victor Brecheret in onore degli esploratori paulisti."
+    }},
+    { key:"obelisco", label:{pt:"Obelisco",en:"Obelisk",es:"Obelisco",it:"Obelisco"}, history:{
+      pt:"Memorial aos heróis da Revolução Constitucionalista de 1932 no Ibirapuera.",
+      en:"Memorial to the heroes of the 1932 Constitutionalist Revolution at Ibirapuera.",
+      es:"Memorial a los héroes de la Revolución Constitucionalista de 1932 en Ibirapuera.",
+      it:"Memoriale agli eroi della Rivoluzione Costituzionalista del 1932 a Ibirapuera."
+    }},
+    { key:"paroquianossasenhoradobrasil", label:{pt:"Paróquia Nossa Senhora do Brasil",en:"Our Lady of Brazil Parish",es:"Parroquia Nuestra Señora do Brasil",it:"Parrocchia Nostra Signora do Brasil"}, history:{
+      pt:"Igreja histórica em estilo eclético, famosa pelos casamentos da alta sociedade.",
+      en:"Historic church in eclectic style, famous for high society weddings.",
+      es:"Iglesia histórica de estilo ecléctico, famosa por bodas de alta sociedad.",
+      it:"Chiesa storica in stile eclettico, famosa per matrimoni dell'alta società."
+    }},
+  ]},
+  
+  // DESTINOS E CULTURA
+  { grupo:"Destinos e Cultura 🛍️", items:[
+    { key:"embudasartes", label:{pt:"Embu das Artes",en:"Embu das Artes",es:"Embu das Artes",it:"Embu das Artes"}, history:{
+      pt:"Cidade histórica vizinha famosa pelas feiras de arte e artesanato.",
+      en:"Historic neighboring city famous for arts and crafts fairs.",
+      es:"Ciudad histórica vecina famosa por ferias de arte y artesanía.",
+      it:"Città storica vicina famosa per le fiere di arte e artigianato."
+    }},
+    { key:"mercadomunicipal", label:{pt:"Mercado Municipal",en:"Municipal Market",es:"Mercado Municipal",it:"Mercato Municipale"}, history:{
+      pt:"Mercado histórico inaugurado em 1933, famoso pela gastronomia e arquitetura.",
+      en:"Historic market opened in 1933, famous for gastronomy and architecture.",
+      es:"Mercado histórico inaugurado en 1933, famoso por gastronomía y arquitectura.",
+      it:"Mercato storico inaugurato nel 1933, famoso per gastronomia e architettura."
+    }},
+    { key:"ruaoscarfreire", label:{pt:"Rua Oscar Freire",en:"Oscar Freire Street",es:"Calle Oscar Freire",it:"Via Oscar Freire"}, history:{
+      pt:"Uma das ruas de compras mais luxuosas da América Latina.",
+      en:"One of Latin America's most luxurious shopping streets.",
+      es:"Una de las calles de compras más lujosas de América Latina.",
+      it:"Una delle vie dello shopping più lussuose dell'America Latina."
+    }},
+    { key:"acasamuseu", label:{pt:"A CASA Museu do Objeto Brasileiro",en:"A CASA Brazilian Object Museum",es:"A CASA Museo del Objeto Brasileño",it:"A CASA Museo dell'Oggetto Brasiliano"}, history:{
+      pt:"Museu especializado em design brasileiro e objetos contemporâneos.",
+      en:"Museum specialized in Brazilian design and contemporary objects.",
+      es:"Museo especializado en diseño brasileño y objetos contemporáneos.",
+      it:"Museo specializzato in design brasiliano e oggetti contemporanei."
+    }},
+  ]},
+];
+
+// Imagens da galeria
+const galleryImgs = [
+  {src:"1001657047.jpg", key:"teatromunicipal"},
+  {src:"1001657060.jpg", key:"patiodocolegio"},
+  {src:"1001657193.jpg", key:"museuafrobrasil"},
+  {src:"1001657222.jpg", key:"museudofutebol"},
+  {src:"1001657226.jpg", key:"viadutodocha"},
+  {src:"1001657236.jpg", key:"catedraldase"},
+  {src:"1001657229.jpg", key:"masp"},
+];
+
+// Textos multilíngues principais
+const textos = {
+  pt: {
+    intro: `<h2>Descubra São Paulo com Estilo e Exclusividade</h2>
+      <p>Sou formado em Hotelaria e Turismo, Guia Técnico Credenciado, com mais de 10 anos de experiência no Brasil e no exterior.</p>
+      <h3>Recepção VIP no Aeroporto</h3>
+      <p>Atendimento acolhedor desde a sua chegada. Serviços personalizados para famílias, grupos, empresas e turistas, sempre com conforto e segurança.</p>
+      <p style="color:#174075;font-weight:600;">🚀 Agende sua experiência personalizada pelo WhatsApp!</p>
+      <h3>City Tours Sob Medida</h3>
+      <p>Conheça São Paulo através de roteiros exclusivos pelos principais pontos históricos e culturais.</p>`,
+    galeria: 'Principais pontos em imagens',
+    tabela: `<h3>Valores Fixos</h3>
+      <table>
+          <tr><th>Serviço</th><th>Até 4 pessoas</th><th>5 a 10 pessoas</th><th>11 a 20 pessoas</th></tr>
+          <tr><td>Recepção no aeroporto</td><td>R$ 250</td><td>Consulte</td><td>Consulte</td></tr>
+          <tr><td>Recepção + City Tour (4h)</td><td>R$ 450</td><td>Consulte</td><td>Consulte</td></tr>
+          <tr><td>Recepção + City Tour (8h/full day)</td><td>R$ 650</td><td>Consulte</td><td>Consulte</td></tr>
+          <tr><td>Recepção noturna (22h–06h)</td><td>R$ 350</td><td>Consulte</td><td>Consulte</td></tr>
+      </table>
+      <p>🌍 Idiomas adicionais: Inglês +R$100/grupo | Espanhol +R$80/grupo | Italiano +R$120/grupo</p>
+      <h3>Informações Importantes</h3>
+      <ul>
+        <li>Valores referentes ao serviço de guia (não incluem transporte nem ingressos).</li>
+        <li>Transporte sempre fornecido pelo cliente ou agência.</li>
+        <li>Hora extra: R$ 40/h.</li>
+        <li>Alta temporada: acréscimo de 20%.</li>
+        <li>Despesas como estacionamento, alimentação e entradas são responsabilidade do contratante.</li>
+      </ul>
+      <h3>Contatos</h3>
+      <p>
+        Será um prazer criar sua experiência em São Paulo!<br>
+        📱 WhatsApp: <a href="https://wa.me/5511942355667" target="_blank">+55 (11) 94235-5667</a><br>
+        📧 E-mail: <a href="mailto:wellingtonallbino.07@gmail.com">wellingtonallbino.07@gmail.com</a><br>
+        💼 LinkedIn: <a href="https://linkedin.com/in/wellingtonalbino" target="_blank">linkedin.com/in/wellingtonalbino</a><br>
+        🌐 Cartão Digital: <a href="https://airgo.bio/wellingtonalbino" target="_blank">airgo.bio/wellingtonalbino</a>
+      </p>`
+  },
+  en: {
+    intro: `<h2>Discover São Paulo with Style and Exclusivity</h2>
+      <p>Graduated in Hospitality and Tourism, Licensed Technical Guide with over 10 years of experience in Brazil and abroad.</p>
+      <h3>VIP Airport Reception</h3>
+      <p>Warm service from your arrival. Personalized service for families, groups, companies, and tourists, always with comfort and safety.</p>
+      <p style="color:#174075;font-weight:600;">🚀 Schedule your personalized experience on WhatsApp!</p>
+      <h3>Custom City Tours</h3>
+      <p>Discover São Paulo through exclusive routes to the main historical and cultural landmarks.</p>`,
+    galeria: 'Main landmarks in pictures',
+    tabela: `<h3>Fixed Rates</h3>
+      <table>
+          <tr><th>Service</th><th>Up to 4 people</th><th>5 to 10 people</th><th>11 to 20 people</th></tr>
+          <tr><td>Airport reception</td><td>R$ 250</td><td>Ask</td><td>Ask</td></tr>
+          <tr><td>Reception + City Tour (4h)</td><td>R$ 450</td><td>Ask</td><td>Ask</td></tr>
+          <tr><td>Reception + City Tour (8h/full day)</td><td>R$ 650</td><td>Ask</td><td>Ask</td></tr>
+          <tr><td>Night reception (10pm–6am)</td><td>R$ 350</td><td>Ask</td><td>Ask</td></tr>
+      </table>
+      <p>🌍 Extra languages: English +R$100/group | Spanish +R$80/group | Italian +R$120/group</p>
+      <h3>Important Info</h3>
+      <ul>
+        <li>Rates for guide service (do not include transport or tickets).</li>
+        <li>Transport always provided by client or agency.</li>
+        <li>Extra hour: R$ 40/h.</li>
+        <li>High season: plus 20%.</li>
+        <li>Expenses (parking, food, tickets) are client's responsibility.</li>
+      </ul>
+      <h3>Contacts</h3>
+      <p>
+        It will be a pleasure to create your São Paulo experience!<br>
+        📱 WhatsApp: <a href="https://wa.me/5511942355667" target="_blank">+55 (11) 94235-5667</a><br>
+        📧 E-mail: <a href="mailto:wellingtonallbino.07@gmail.com">wellingtonallbino.07@gmail.com</a><br>
+        💼 LinkedIn: <a href="https://linkedin.com/in/wellingtonalbino" target="_blank">linkedin.com/in/wellingtonalbino</a><br>
+        🌐 Digital Card: <a href="https://airgo.bio/wellingtonalbino" target="_blank">airgo.bio/wellingtonalbino</a>
+      </p>`
+  },
+  es: {
+    intro: `<h2>Descubra São Paulo con Estilo y Exclusividad</h2>
+      <p>Graduado en Hotelería y Turismo, Guía Técnico Acreditado con más de 10 años de experiencia en Brasil y en el extranjero.</p>
+      <h3>Recepción VIP en el Aeropuerto</h3>
+      <p>Atención cálida desde su llegada. Servicios personalizados para familias, grupos, empresas y turistas, siempre con comodidad y seguridad.</p>
+      <p style="color:#174075;font-weight:600;">🚀 ¡Agende su experiencia personalizada por WhatsApp!</p>
+      <h3>City Tours Personalizados</h3>
+      <p>Conozca São Paulo a través de recorridos exclusivos por los principales puntos históricos y culturales.</p>`,
+    galeria: 'Principales puntos en imágenes',
+    tabela: `<h3>Valores Fijos</h3>
+      <table>
+          <tr><th>Servicio</th><th>Hasta 4 personas</th><th>5 a 10 personas</th><th>11 a 20 personas</th></tr>
+          <tr><td>Recepción en aeropuerto</td><td>R$ 250</td><td>Consulte</td><td>Consulte</td></tr>
+          <tr><td>Recepción + City Tour (4h)</td><td>R$ 450</td><td>Consulte</td><td>Consulte</td></tr>
+          <tr><td>Recepción + City Tour (8h/día completo)</td><td>R$ 650</td><td>Consulte</td><td>Consulte</td></tr>
+          <tr><td>Recepción nocturna (22h–06h)</td><td>R$ 350</td><td>Consulte</td><td>Consulte</td></tr>
+      </table>
+      <p>🌍 Idiomas adicionales: Inglés +R$100/grupo | Español +R$80/grupo | Italiano +R$120/grupo</p>
+      <h3>Información Importante</h3>
+      <ul>
+        <li>Valores del servicio de guía (no incluye transporte ni entradas).</li>
+        <li>Transporte siempre proporcionado por el cliente o la agencia.</li>
+        <li>Hora extra: R$ 40/h.</li>
+        <li>Temporada alta: aumento del 20%.</li>
+        <li>Gastos (estacionamiento, alimentación, entradas) son del contratante.</li>
+      </ul>
+      <h3>Contactos</h3>
+      <p>
+        ¡Será un placer crear su experiencia en São Paulo!<br>
+        📱 WhatsApp: <a href="https://wa.me/5511942355667" target="_blank">+55 (11) 94235-5667</a><br>
+        📧 E-mail: <a href="mailto:wellingtonallbino.07@gmail.com">wellingtonallbino.07@gmail.com</a><br>
+        💼 LinkedIn: <a href="https://linkedin.com/in/wellingtonalbino" target="_blank">linkedin.com/in/wellingtonalbino</a><br>
+        🌐 Tarjeta Digital: <a href="https://airgo.bio/wellingtonalbino" target="_blank">airgo.bio/wellingtonalbino</a>
+      </p>`
+  },
+  it: {
+    intro: `<h2>Scopri San Paolo con Stile ed Esclusività</h2>
+      <p>Laureato in Hotelaria e Turismo, Guida Tecnica Abilitata con oltre 10 anni di esperienza in Brasile e all'estero.</p>
+      <h3>Accoglienza VIP in Aeroporto</h3>
+      <p>Accoglienza cordiale fin dal vostro arrivo. Servizi personalizzati per famiglie, gruppi, aziende e turisti, sempre con comfort e sicurezza.</p>
+      <p style="color:#174075;font-weight:600;">🚀 Prenota la tua esperienza personalizzata su WhatsApp!</p>
+      <h3>City Tour su Misura</h3>
+      <p>Scopri San Paolo attraverso percorsi esclusivi ai principali punti storici e culturali.</p>`,
+    galeria: 'Principali punti in immagini',
+    tabela: `<h3>Tariffe Fisse</h3>
+      <table>
+          <tr><th>Servizio</th><th>Fino a 4 persone</th><th>5 a 10 persone</th><th>11 a 20 persone</th></tr>
+          <tr><td>Accoglienza in aeroporto</td><td>R$ 250</td><td>Consulta</td><td>Consulta</td></tr>
+          <tr><td>Accoglienza + City Tour (4h)</td><td>R$ 450</td><td>Consulta</td><td>Consulta</td></tr>
+          <tr><td>Accoglienza + City Tour (8h/intera giornata)</td><td>R$ 650</td><td>Consulta</td><td>Consulta</td></tr>
+          <tr><td>Accoglienza notturna (22h–06h)</td><td>R$ 350</td><td>Consulta</td><td>Consulta</td></tr>
+      </table>
+      <p>🌍 Lingue extra: Inglese +R$100/gruppo | Spagnolo +R$80/gruppo | Italiano +R$120/gruppo</p>
+      <h3>Informazioni Importanti</h3>
+      <ul>
+        <li>Tariffe riferite al servizio guida (trasporto e biglietti esclusi).</li>
+        <li>Trasporto sempre fornito da cliente o agenzia.</li>
+        <li>Ora extra: R$ 40/h.</li>
+        <li>Alta stagione: maggiorazione del 20%.</li>
+        <li>Spese (parcheggio, pasti, ingressi) a carico del cliente.</li>
+      </ul>
+      <h3>Contatti</h3>
+      <p>
+        Sarà un piacere creare la tua esperienza a San Paolo!<br>
+        📱 WhatsApp: <a href="https://wa.me/5511942355667" target="_blank">+55 (11) 94235-5667</a><br>
+        📧 E-mail: <a href="mailto:wellingtonallbino.07@gmail.com">wellingtonallbino.07@gmail.com</a><br>
+        💼 LinkedIn: <a href="https://linkedin.com/in/wellingtonalbino" target="_blank">linkedin.com/in/wellingtonalbino</a><br>
+        🌐 Carta Digitale: <a href="https://airgo.bio/wellingtonalbino" target="_blank">airgo.bio/wellingtonalbino</a>
+      </p>`
+  }
+};
+
+// Funções para renderização
+function renderLocais(lang) {
+  let html = '';
+  locais.forEach(grupo => {
+    html += `<h3>${grupo.grupo}</h3><ul>`;
+    grupo.items.forEach(loc =>
+      html+=`<li class="tooltip-link">${loc.label[lang]}<span class="tooltip-text">${loc.history[lang]}</span></li>`
+    );
+    html += '</ul>';
+  });
+  return html;
+}
+
+function renderGallery(lang) {
+  let html = '';
+  galleryImgs.forEach(img => {
+    // Busca o local correspondente em todos os grupos
+    let loc = null;
+    locais.forEach(grupo => {
+      const found = grupo.items.find(l => l.key === img.key);
+      if (found) loc = found;
+    });
+    if (!loc) return;
+    html += `
+    <div class="gallery-item tooltip-link">
+        <img src="${img.src}" alt="${loc.label[lang]}">
+        <span class="tooltip-text">${loc.history[lang]}</span>
+    </div>`;
+  });
+  return html;
+}
+
+function render(lang) {
+    document.getElementById('main-content').innerHTML = textos[lang].intro;
+    document.getElementById('galeria-title').textContent = textos[lang].galeria;
+    document.getElementById('gallery').innerHTML = renderGallery(lang);
+    document.getElementById('locais-lista').innerHTML = renderLocais(lang);
+    document.getElementById('tabela-contato').innerHTML = textos[lang].tabela;
+}
+
+// Inicialização e controle de idioma
+let currentLang = 'pt';
+render(currentLang);
+
+function setLang(lang) {
+    currentLang = lang;
+    document.querySelectorAll('.lang-switcher button').forEach(bt => bt.classList.remove('active'));
+    document.getElementById(lang+'-btn').classList.add('active');
+    render(lang);
+}
+</script>
+</body>
+</html>
