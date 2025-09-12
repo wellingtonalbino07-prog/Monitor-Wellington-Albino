@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Wellington Albino | City Tour SP</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700&display=swap" rel="stylesheet">
+    <style>
+        body { background: #e9f1fa; color: #23395d; margin:0; font-family:'Montserrat',Arial,sans-serif;}
+        header { background: #2466b3; color: #fff; padding:1.5rem; text-align:center;}
+        .profile-photo { width:130px; height:130px; object-fit: cover; border-radius:50%; border:4px solid #fff; margin-top:-65px; margin-bottom:13px;}
+        .container { max-width: 1100px; margin: 0 auto 40px auto; background: #fff; border-radius: 20px; box-shadow: 0 4px 30px rgba(36,102,179,0.07); padding: 2rem; margin-top: 2rem;}
+        .lang-switcher { display: flex; justify-content: flex-end; gap: 13px; margin-bottom:1.5em;}
+        .lang-switcher button { background:#2466b3; color:#fff; border-radius:8px; border:none; padding:5px 14px; font-size:1em; cursor:pointer;}
+        .lang-switcher button.active { background:#174075;}
+        .tooltip-link { position: relative; color: #2466b3; border-bottom: 1px dashed #2466b3cc; cursor: pointer; transition: color .24s;}
+        .tooltip-link:hover { color: #174075; }
+        .tooltip-text { display: none; position: absolute; left: 0; bottom: 115%; min-width: 280px; z-index: 10; background: #2466b3f4; color: #fff; padding: 13px 15px; border-radius: 11px; font-size: .94em; box-shadow: 0 2px 16px #20508941;}
+        .tooltip-link:hover .tooltip-text { display: block;}
+        h1,h2,h3 { color:#2466b3;}
+        .gallery { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; margin-bottom: 20px;}
+        .gallery-item { position: relative; width: 230px;}
+        .gallery-item img { width: 100%; height:140px; object-fit:cover; border-radius:11px; border:2px solid #2466b3; cursor:pointer; }
+        .gallery-item:hover img { filter: brightness(0.83);}
+        .gallery-item .tooltip-text { left: 0; right: 0; margin: auto; min-width: 220px; bottom: 117%; }
+        table { width: 100%; border-collapse: collapse; margin: 16px 0;}
+        th, td { border: 1px solid #2466b3; padding: 0.7em .5em; text-align: center;}
+        th { background: #e0f0fa;}
+        ul { margin-top: 0.3em; margin-bottom: 1em; }
+        @media (max-width: 800px) { .gallery { flex-direction:column; align-items:center; } .container {padding:1rem;} .tooltip-text { min-width: 200px; } }
+        a { color:#2466b3; }
+    </style>
+</head>
+<body>
+<header>
+    <h1>Wellington Albino</h1>
+    <div class="lang-switcher">
+        <button id="pt-btn" class="active" onclick="setLang('pt')">PT</button>
+        <button id="en-btn" onclick="setLang('en')">EN</button>
+        <button id="es-btn" onclick="setLang('es')">ES</button>
+        <button id="it-btn" onclick="setLang('it')">IT</button>
+    </div>
+</header>
+<div class="container">
+    <img src="1001654770.jpg" alt="Wellington Albino" class="profile-photo">
+    <div id="main-content"></div>
+    <div id="locais-lista"></div>
+    <div id="galeria-secao">
+        <h3 id="galeria-title">Principais Pontos em Imagens</h3>
+        <div class="gallery" id="gallery"></div>
+    </div>
+    <div id="tabela-contato"></div>
+</div>
+<script>
+// Lista completa de locais com histórias multilíngues
+const locais = [
+  // CENTRO HISTÓRICO
+  { grupo: "Centro Histórico 🏰", items: [
+    { key:"patiodocolegio", label: {pt:"Pátio do Colégio",en:"Pátio do Colégio",es:"Pátio do Colégio",it:"Pátio do Colégio"}, history: {
+      pt:"Marco zero de São Paulo, fundado em 25 de janeiro de 1554 pelos jesuítas Manuel da Nóbrega e José de Anchieta para catequização indígena.",
+      en:"Ground zero of São Paulo, founded on January 25, 1554 by Jesuits Manuel da Nóbrega and José de Anchieta for indigenous evangelization.",
+      es:"Punto cero de São Paulo, fundado el 25 de enero de 1554 por los jesuitas Manuel da Nóbrega y José de Anchieta para la catequización indígena.",
+      it:"Punto zero di San Paolo, fondato il 25 gennaio 1554 dai gesuiti Manuel da Nóbrega e José de Anchieta per l'evangelizzazione indigena."
+    }},
+    { key:"teatromunicipal", label:{pt:"Teatro Municipal",en:"Municipal Theatre",es:"Teatro Municipal",it:"Teatro Municipale"}, history:{
+      pt:"Inaugurado em 12 de setembro de 1911 com a ópera Hamlet, palco da Semana de Arte Moderna de 1922, símbolo cultural da elite cafeeira.",
+      en:"Opened on September 12, 1911 with the opera Hamlet, stage of the 1922 Modern Art Week, cultural symbol of the coffee elite.",
+      es:"Inaugurado el 12 de septiembre de 1911 con la ópera Hamlet, escenario de la Semana de Arte Moderna de 1922, símbolo cultural de la élite cafetera.",
+      it:"Inaugurato il 12 settembre 1911 con l'opera Hamlet, palcoscenico della Settimana d'Arte Moderna del 1922, simbolo culturale dell'élite del caffè."
+    }},
+    { key:"viadutodocha", label:{pt:"Viaduto do Chá",en:"Tea Viaduct",es:"Viaducto do Chá",it:"Viadotto do Chá"}, history:{
+      pt:"Primeiro viaduto da cidade, inaugurado em 1892, conecta o centro velho ao novo, marco do desenvolvimento urbano paulistano.",
+      en:"City's first viaduct, opened in 1892, connects old to new downtown, landmark of São Paulo's urban development.",
+      es:"Primer viaducto de la ciudad, inaugurado en 1892, conecta el centro viejo con el nuevo, hito del desarrollo urbano paulista.",
+      it:"Primo viadotto della città, inaugurato nel 1892, collega il centro vecchio al nuovo, simbolo dello sviluppo urbano paulista."
+    }},
+    { key:"estacaodaluz", label:{pt:"Estação da Luz",en:"Luz Station",es:"Estación da Luz",it:"Stazione della Luz"}, history:{
+      pt:"Estação ferroviária de 1901, patrimônio da imigração europeia com arquitetura inglesa, hoje abriga museu e Pinacoteca.",
+      en:"1901 railway station, European immigration heritage with English architecture, now houses museum and Pinacoteca.",
+      es:"Estación ferroviaria de 1901, patrimonio de la inmigración europea con arquitectura inglesa, hoy alberga museo y Pinacoteca.",
+      it:"Stazione ferroviaria del 1901, patrimonio dell'immigrazione europea con architettura inglese, oggi ospita museo e Pinacoteca."
+    }},
+    { key:"edificiomatarazzo", label:{pt:"Edifício Matarazzo",en:"Matarazzo Building",es:"Edificio Matarazzo",it:"Edificio Matarazzo"}, history:{
+      pt:"Sede da Prefeitura de São Paulo, edifício art déco inaugurado em 1939, exemplo da arquitetura moderna paulistana.",
+      en:"São Paulo City Hall headquarters, art deco building inaugurated in 1939, example of modern São Paulo architecture.",
+      es:"Sede del Ayuntamiento de São Paulo, edificio art déco inaugurado en 1939, ejemplo de la arquitectura moderna paulista.",
+      it:"Sede del Municipio di San Paolo, edificio art déco inaugurato nel 1939, esempio dell'architettura moderna paulista."
+    }},
+    { key:"catedraldase", label:{pt:"Catedral da Sé",en:"Sé Cathedral",es:"Catedral da Sé",it:"Cattedrale da Sé"}, history:{
+      pt:"Quarto maior templo neogótico do mundo, inaugurada em 1954 nos 400 anos de São Paulo, com capacidade para 8 mil pessoas.",
+      en:"Fourth largest neo-Gothic temple worldwide, inaugurated in 1954 for São Paulo's 400th anniversary, capacity for 8,000 people.",
+      es:"Cuarto mayor templo neogótico del mundo, inaugurada en 1954 en los 400 años de São Paulo, con capacidad para 8 mil personas.",
+      it:"Quarto più grande tempio neogotico al mondo, inaugurata nel 1954 per i 400 anni di San Paolo, capacità per 8.000 persone."
+    }},
+    { key:"avenidapaulista", label:{pt:"Avenida Paulista",en:"Paulista Avenue",es:"Avenida Paulista",it:"Avenida Paulista"}, history:{
+      pt:"Principal avenida de São Paulo, centro financeiro e cultural, símbolo da modernidade e do progresso paulistano.",
+      en:"São Paulo's main avenue, financial and cultural center, symbol of modernity and São Paulo's progress.",
+      es:"Principal avenida de São Paulo, centro financiero y cultural, símbolo de la modernidad y del progreso paulista.",
+      it:"Principale viale di San Paolo, centro finanziario e culturale, simbolo della modernità e del progresso paulista."
+    }},
+    { key:"masp", label:{pt:"Museus MASP",en:"MASP Museum",es:"Museos MASP",it:"Musei MASP"}, history:{
